@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026 年度教学足迹 · 上海交通大学 Canvas</title>
+<link rel="stylesheet" href="styles/credits.css">
+<link rel="stylesheet" href="styles/teacher.css">
+</head>
+<body data-season="spring">
+<main aria-label="年度教学四季">
+  <section id="cover" class="season current" aria-labelledby="title">
+    <picture>
+      <source media="(orientation: landscape)" data-art="spring-wide">
+      <img class="scenery" data-art="spring-tall" alt="春日花树下的中院" fetchpriority="high">
+    </picture>
+    <div class="ambience" aria-hidden="true"></div>
+    <div class="copy invitation">
+      <div class="year">2026<img id="crest" data-art="sjtu" alt="上海交通大学校徽"></div>
+      <h1 id="title"><span>这一年，</span><strong>桃李初绽</strong></h1>
+      <svg class="ink" viewBox="0 0 410 38" aria-hidden="true"><path fill="currentColor" d="M1 29 Q137 -2 401 6 L390 8 L402 12 Q208 9 14 32Z M80 33 Q225 8 407 15 Q235 15 80 35"/></svg>
+      <p>每一次耕耘，都有回响。</p>
+      <button class="action" id="unlock">翻开我的四季 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <section id="summer" class="season" aria-labelledby="summerTitle" inert>
+    <picture>
+      <source media="(orientation: landscape)" data-art="summer-wide">
+      <img class="scenery" data-art="summer-tall" alt="">
+    </picture>
+    <div class="ambience" aria-hidden="true"></div>
+    <div class="copy">
+      <h2 id="summerTitle">蝉鸣湖畔</h2>
+      <svg class="ink" viewBox="0 0 410 38" aria-hidden="true"><path fill="currentColor" d="M1 29 Q137 -2 401 6 L390 8 L402 12 Q208 9 14 32Z M80 33 Q225 8 407 15 Q235 15 80 35"/></svg>
+      <p id="activityIntro">这一年，您在 Canvas 上的活跃天数</p>
+      <div class="days"><strong id="days"></strong><span id="unit">天</span></div>
+      <dl>
+        <div><dt>最常活跃的时段</dt><dd id="peak"></dd></div>
+        <div><dt>最活跃的一天</dt><dd id="busiest"></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="autumn" class="season" aria-labelledby="autumnTitle" inert>
+    <picture>
+      <source media="(orientation: landscape)" data-art="autumn-wide">
+      <img class="scenery" data-art="autumn-tall" alt="">
+    </picture>
+    <div class="ambience" aria-hidden="true"></div>
+    <div class="copy">
+      <h2 id="autumnTitle">杏叶流金</h2>
+      <svg class="ink" viewBox="0 0 410 38" aria-hidden="true"><path fill="currentColor" d="M1 29 Q137 -2 401 6 L390 8 L402 12 Q208 9 14 32Z M80 33 Q225 8 407 15 Q235 15 80 35"/></svg>
+      <div id="teaching">
+        <p id="teachingIntro">暂无可展示的教学记录。</p>
+        <div class="days" hidden><strong></strong><span></span></div>
+        <dl hidden></dl>
+      </div>
+    </div>
+  </section>
+  <section id="winter" class="season" aria-labelledby="winterTitle" inert>
+    <picture>
+      <source media="(orientation: landscape)" data-art="night-wide">
+      <img class="scenery" data-art="night-tall" alt="雪夜灯光下的东中院">
+    </picture>
+    <div class="ambience" aria-hidden="true"></div>
+    <div class="copy">
+      <h2 id="winterTitle">雪映书灯</h2>
+      <svg class="ink" viewBox="0 0 410 38" aria-hidden="true"><path fill="currentColor" d="M1 29 Q137 -2 401 6 L390 8 L402 12 Q208 9 14 32Z M80 33 Q225 8 407 15 Q235 15 80 35"/></svg>
+      <p id="reflection">这一年，感谢您与学生一路同行。</p>
+      <p id="wishes">一方讲台，四季耕耘。<br>愿这一年的播种，在来年开花。</p>
+      <button class="action" id="openSave" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存年度海报
+      </button>
+    </div>
+  </section>
+</main>
+<header>
+  <div class="brand"><img id="logo" data-art="canvas" alt="">Canvas@SJTU<span>年度教学报告</span></div>
+  <nav id="seasons" aria-label="切换季节">
+    <button aria-label="春，封面" aria-current="step">春</button>
+    <button aria-label="夏，活跃记录">夏</button>
+    <button aria-label="秋，教学记录">秋</button>
+    <button aria-label="冬，年度总结">冬</button>
+  </nav>
+</header>
+<footer><small class="credit">
+ <span>报告开发：上海交通大学教育技术中心</span>
+ <span>特别鸣谢：致远学院林函锋提供技术支持</span>
+</small>
+
+  <div class="count">
+    <button id="prev" aria-label="上一页" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+    <span aria-live="polite"><b id="number">01</b><i></i>04</span>
+    <button id="next" aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+  </div>
+</footer>
+<dialog id="studio" aria-label="保存年度海报">
+    <img id="wash" alt="">
+    <button id="return"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg> 返回总结</button>
+    <div class="workbench">
+      <div class="paper">
+        <button id="inspect" title="查看大图" aria-haspopup="dialog"><img id="poster" alt=""></button>
+      </div>
+      <div class="custom">
+        <h2>保存四季年报</h2>
+        <p class="tip">点击缩略图预览，勾选要保存的页面</p>
+        <div id="posterPages" role="group" aria-label="选择要保存的页面">
+          <div><button aria-label="预览年度封面"><img alt="">年度封面</button><input type="checkbox" aria-label="选择年度封面" checked></div>
+          <div><button aria-label="预览活跃记录"><img alt="">活跃记录</button><input type="checkbox" aria-label="选择活跃记录"></div>
+          <div><button aria-label="预览教学记录"><img alt="">教学记录</button><input type="checkbox" aria-label="选择教学记录"></div>
+          <div><button aria-label="预览年度总结"><img alt="">年度总结</button><input type="checkbox" aria-label="选择年度总结"></div>
+        </div>
+        <div class="selection">
+          <span id="total" aria-live="polite"></span>
+          <button id="selectAll">全选</button>
+        </div>
+        <button class="action" id="save" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          <span>保存所选图片</span>
+        </button>
+        <p class="saveNote">单张保存为 JPG，多张打包为 ZIP</p>
+      </div>
+    </div>
+</dialog>
+<dialog id="full" aria-label="海报大图"><img alt=""><button aria-label="关闭大图">×</button></dialog>
+<p role="status" id="notice"></p>
+<script src="teacher.js"></script>
+<script src="art/brandArt.js"></script>
+<script src="art/seasons.js"></script>
+<script src="scripts/illustrations.js"></script>
+<script src="scripts/archive.js"></script>
+<script src="scripts/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* 纪念袋前后景分层，卡片从封口与背衬之间抽出。 */
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden;white-space:nowrap}
+#reveal{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#204ab6b8,#041c50b0 47%,#021230e6);box-shadow:none;animation:none}
+#reveal::backdrop{background:#00113980;backdrop-filter:blur(12px)}
+@media(prefers-reduced-motion:no-preference){
+ #reveal[open]{animation:revealFade .45s ease-out both}
+ #reveal[open]::backdrop{animation:revealShade .54s ease-out both}
+}
+@keyframes revealFade{from{opacity:0}to{opacity:1}}
+@keyframes revealShade{from{background:#00113900;backdrop-filter:blur(0)}to{background:#00113980;backdrop-filter:blur(12px)}}
+#closeReveal{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(5vw,env(safe-area-inset-right));z-index:5}
+.unbox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(4dvh,32px);padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
+.stage{position:relative;isolation:isolate;width:min(76vw,43dvh,370px);aspect-ratio:18/25;container-type:inline-size;perspective:1100px}
+.stage>*{position:absolute;inset:0}
+.rays,.glow{z-index:-2;pointer-events:none;inset:-56% -98%;border-radius:50%}
+.rays{background:repeating-conic-gradient(from 7deg,#ffea9c80 0deg,transparent 9deg 21deg,#ddfaff70 24deg,transparent 29deg 39deg);mask-image:radial-gradient(black 8%,transparent 70%);opacity:.2}
+.glow{background:radial-gradient(closest-side,#fffbca 12%,#ffe48499 40%,#80d8ff42 57%,transparent 80%);opacity:.55}
+.pouchBack,.pouch,.seal{inset:-2% -3%;border-radius:5px;transform-origin:50% 57%}
+.pouchBack{background:linear-gradient(#4482c6 8%,#001949 10%,#002a70);clip-path:polygon(0 9.4%,7% 9%,14% 9.6%,25% 8.8%,28% 9.1%,37% 8.6%,46% 9.7%,62% 8.5%,76% 9.3%,87% 8.7%,100% 9.3%,100% 100%,0 100%)}
+.prize{overflow:hidden;box-shadow:0 12px 44px #0015419c,0 0 18px #fff5cc35;border-radius:4% / 3%;opacity:0;transform-origin:center;will-change:transform}
+.prize img{display:block;width:100%;height:100%}
+.prize:after,.foil:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 20%,#fffb 44%,#fff2 51%,#fff9 54%,transparent 61%);transform:translateX(-135%)}
+/* 袋身和封口共用同一道撕痕，保持两侧的缺口吻合。 */
+.stage{
+ --rip:0 10.9%,2% 10%,4% 10.5%,6% 10.3%,9% 11%,14% 10.1%,16% 10.35%,17% 9.7%,21% 10.5%,24% 10.15%,26% 10.8%,32% 9.6%,34% 10%,36% 9.8%,39% 10.9%,41% 10.2%,46% 11%,49% 10.1%,51% 10.4%,55% 9.65%,59% 10.8%,63% 10.15%,64% 10.5%,68% 9.85%,74% 11%,76% 10.55%,80% 10.8%,84% 9.7%,87% 10.3%,88% 10%,92% 10.95%,96% 10.2%,98% 10.55%,100% 9.9%;
+ --torn:0%;--lift:0deg;--light:0;--side:1;--toward:to right;
+ --hinge:var(--torn);--rest:inset(0 0 0 var(--hinge));--open:inset(-10% calc(100% - var(--hinge)) 0 -6%);
+}
+.stage[data-from-right]{
+ --side:-1;--toward:to left;--hinge:calc(100% - var(--torn));--rest:inset(0 var(--torn) 0 0);--open:inset(-10% -6% 0 var(--hinge));
+}
+.pouch{overflow:hidden;clip-path:polygon(var(--rip),100% 100%,0 100%)}
+.pouch:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,var(--rip),100% 0);transform:translateY(1.5px);background:#eafaff;mask-image:linear-gradient(var(--toward),black calc(var(--torn) - 4%),transparent var(--torn))}
+.foil{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;flex-direction:column;justify-content:center;background:linear-gradient(117deg,#2cb9ff10 22%,#a0edff55 28%,transparent 34%,transparent 57%,#9ad8ff50 67%,#fff1 69%,transparent 76%),linear-gradient(135deg,#0062c8,#28acfa 45%,#014bac 80%);border-radius:6px;box-shadow:inset 0 0 21px #beeaff9e,inset 0 0 5px white}
+.foil:before,.seal i:before{content:"";position:absolute;bottom:0;width:100%;height:6%;background:repeating-linear-gradient(90deg,#001b5830 0 2px,#defaff50 2px 4px),linear-gradient(#003fab,#9aebff 20%,#006bda 38%,#258ffb,#003b8d);border-top:1px solid #aad7ff}
+.ticket{position:absolute;top:13%;left:9%;display:flex;justify-content:space-between;width:82%;letter-spacing:.14em;font:italic 900 5cqw/1 Arial}
+.packArt{width:100%;position:absolute;inset:18% 0 auto;mask-image:linear-gradient(black 75%,transparent)}
+.foil strong{font:italic 950 15cqw/1.2 "PingFang SC","Microsoft Yahei",sans-serif;color:white;letter-spacing:.06em;text-shadow:0 1cqw #064dad;transform:rotate(-5deg);margin:84% 0 6%}
+.foil>span{color:#fff1a4;font-size:3.8cqw;font-weight:700;letter-spacing:.28em}
+/* 以撕到的位置为支点，只抬起已撕开的部分。 */
+.seal{transform-origin:100% 10%;pointer-events:none}
+[data-from-right] .seal{transform-origin:0 10%}
+.seal>div,.seal i{position:absolute;inset:0}
+.seal i{background:linear-gradient(125deg,#cff3ff,#0279d6 26%,#63dafa 47%,#1279cd 65%);clip-path:polygon(0 0,var(--rip),100% 0)}
+.seal i:before{height:6.8%;top:0;left:0}
+.intact{clip-path:var(--rest)}
+.intact i:after{content:"";position:absolute;left:2%;top:8.75%;border-top:2px dashed #ffe264;width:96%}
+.peeled{opacity:min(1,calc(var(--light)*25));clip-path:var(--open);transform-origin:var(--hinge) 10%;transform:skewY(calc(var(--side)*var(--lift)));filter:drop-shadow(0 1px 1px #fff5d6) drop-shadow(0 4px 7px #ffe66b99)}
+.peeled i{background:linear-gradient(180deg,#0283e5 6%,#71d7ff 8%,#ffeeb9 11%)}
+#tear{inset:7.1% -4% auto;height:max(17%,48px);transform:translateY(-50%);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#tear:focus-visible{outline:2px solid #fff8ad;outline-offset:2px;border-radius:6px}
+.sealed .rays,.peeling .rays{opacity:0}
+.sealed .glow,.peeling .glow{opacity:calc(.1 + var(--light)*.55);transform:scale(.75)}
+.sealed .foil:after{animation:gloss 1.25s .08s ease-in-out}
+.burst{pointer-events:none;z-index:3}
+.burst i{position:absolute;left:50%;top:44%;width:var(--size);aspect-ratio:1;background:var(--color);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);opacity:0}
+.packControls{position:relative;display:flex;flex-direction:column;align-items:center;min-height:clamp(140px,19dvh,170px);gap:clamp(8px,1.6dvh,14px);z-index:4}
+#packStatus{text-wrap:balance;font-size:clamp(16px,min(2.65dvh,6vw),25px);font-weight:700;letter-spacing:.055em;text-align:center;color:#fff4c1;text-shadow:0 2px 15px #062054}
+#packActions{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2dvh,18px);animation:lift .32s both}
+.packButtons{display:flex;align-items:center;justify-content:center;gap:24px}
+.packButtons button{font-size:clamp(14px,2.1dvh,18px);gap:.5em;height:3.1em}
+#againPack,#skipPack{color:#e1ebff}
+#skipPack{position:absolute;top:max(18px,env(safe-area-inset-top));left:5vw;font-size:14px;padding:10px 0;z-index:5}
+.arriving .glow{animation:packHalo .72s ease-out both}
+.arriving .rays{opacity:0}
+.arriving+.packControls #packStatus{animation:revealFade .4s .22s both}
+@keyframes packHalo{
+ 0%{opacity:.85;transform:scale(.8)}
+ 100%{opacity:.1;transform:scale(.58)}
+}
+.opening+.packControls #packStatus{animation:packHint 1.75s both}
+@keyframes packHint{0%,20%{opacity:1}36%,100%{opacity:0}}
+.opening{--extract:1.75s;animation:shakePack .32s ease-in-out both}
+.opening .pouch,.opening .pouchBack{animation:releaseBag var(--extract) ease-in-out both}
+.opening .seal{animation:tearSeal .44s ease-out both}
+.opening .foil:after{animation:gloss .75s ease-in-out}
+.opening .prize{animation:pullCard var(--extract) ease-in-out both}
+.opening .prize:after{animation:gloss .72s 1.02s ease-in-out}
+.opening .glow{animation:lighting var(--extract) both}
+.opening .rays{animation:flare var(--extract) both}
+.opening .burst i{animation:scatter 1.08s var(--wait) cubic-bezier(.15,.61,.38,1) both}
+.opened .pouch,.opened .pouchBack,.opened .seal{display:none}
+.opened .prize{opacity:1}
+.opened .rays{animation:shine 27s linear infinite}
+.opened .burst i:nth-child(3n){animation:twinkle 2.5s var(--wait) ease-in-out infinite}
+@keyframes shakePack{
+ 0%,100%{transform:rotate(0)}
+ 30%{transform:rotate(-3deg)}
+ 55%{transform:rotate(2deg)}
+ 78%{transform:rotate(-1deg)}
+}
+@keyframes releaseBag{
+ 0%,19%{transform:rotate(0)}
+ 37%{transform:translateY(10%) rotate(-2deg);opacity:1}
+ 51%{transform:translateY(65%) rotate(5deg);opacity:1}
+ 69%,100%{transform:translateY(144%) rotate(12deg);opacity:0}
+}
+@keyframes tearSeal{
+ 0%{transform:none}
+ 35%{opacity:1;transform:translate(calc(var(--side)*6%),-4%) rotate(calc(var(--side)*6deg))}
+ 100%{transform:translate(calc(var(--side)*55%),-23%) rotate(calc(var(--side)*26deg));opacity:0}
+}
+@keyframes pullCard{
+ 0%,17%{transform:translateY(8%) scale(.83);opacity:0}
+ 21%{transform:translateY(6%) scale(.86);opacity:1}
+ 49%{transform:translateY(-17%) scale(.94) rotate(-5deg) rotateY(14deg)}
+ 69%{transform:translateY(-6%) rotate(3deg) scale(1.05)}
+ 91%{transform:translateY(1%) rotate(-1deg)}
+ 100%{transform:none;opacity:1}
+}
+@keyframes lighting{0%{opacity:.65;transform:scale(.75)}33%,52%{opacity:1;transform:scale(1.28)}100%{opacity:.55}}
+@keyframes flare{0%,15%{opacity:0;transform:rotate(-20deg) scale(.6)}50%{opacity:.96}100%{opacity:.2;transform:rotate(0)}}
+@keyframes gloss{to{transform:translateX(140%)}}
+@keyframes shine{to{transform:rotate(360deg)}}
+@keyframes scatter{
+ 0%{opacity:0;transform:translateY(-32cqw) scale(.2)}
+ 20%{opacity:1}
+ 80%{opacity:.85}
+ 100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.58) rotate(135deg)}
+}
+@keyframes twinkle{0%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.15)}50%{opacity:.9;transform:translate(var(--x),var(--y)) scale(1)}}
+@media(orientation:portrait) and (max-height:700px){
+ .stage{width:min(76vw,43dvh,max(145px,72dvh - 202px))}
+ #closeReveal{top:max(10px,env(safe-area-inset-top))}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .unbox{flex-direction:row;gap:7vw}
+ .stage{width:min(40vw,55dvh)}
+ .packControls{width:38vw;min-height:0}
+ .packButtons{flex-direction:column;gap:.4em}
+ #packStatus{font-size:clamp(13px,2.5vw,19px)}
+ #closeReveal{top:10px;right:15px}
+ #skipPack{left:auto;right:68px;top:10px}
+}

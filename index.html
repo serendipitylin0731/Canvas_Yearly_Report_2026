@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1256ad">
+<title>年度角色图鉴 · 2026 交大 Canvas</title>
+<link rel="stylesheet" href="styles/credits.css">
+<link rel="stylesheet" href="styles/gallery.css">
+</head>
+<body>
+<main>
+<header>
+ <img id="sky" alt="">
+ <div class="brand"><img id="logo" alt="">Canvas@SJTU<span>上海交通大学</span></div>
+ <h1><i>2026</i>年度角色图鉴</h1>
+ <p>36 种学习人格 · 1 种通用形象 · 教师四季年报。所有示例均为虚构。</p>
+ <nav class="shortcuts" aria-label="年报快捷入口">
+   <button id="teacher">教师年报　→</button>
+   <button id="general">通用人格</button>
+ </nav>
+</header>
+<div class="tools">
+ <div class="switch" role="group" aria-label="筛选角色"><button aria-pressed="true">全部</button><button aria-pressed="false">男生版</button><button aria-pressed="false">女生版</button></div>
+ <span id="count" role="status"></span>
+ <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+ <input id="search" type="search" placeholder="搜索角色名、代号或类型" aria-label="搜索角色名、代号或类型"></label>
+</div>
+<div id="grid"></div>
+<p id="empty" hidden>没有找到这个角色<button id="reset">清空筛选</button></p>
+<footer><small class="credit">
+ <span>报告开发：上海交通大学教育技术中心</span>
+ <span>特别鸣谢：致远学院林函锋提供技术支持</span>
+</small>
+</footer>
+</main>
+<dialog id="summary" aria-labelledby="name">
+ <div class="heading"><span id="studentInfo"></span><button id="close" aria-label="返回图鉴">×</button></div>
+ <div class="hero"><img id="portrait" alt=""><div><b class="code" id="code"></b><h2 id="name"></h2><p id="motto"></p></div></div>
+ <div id="traits"></div>
+ <dl id="metrics"></dl>
+ <p id="focus"></p>
+ <div class="actions"><button id="back">返回图鉴</button><button id="openReport">翻阅年报　→</button></div>
+</dialog>
+<dialog id="reader" aria-label="虚构年度报告">
+ <div id="readerBar"><button id="exit">← 图鉴</button><span id="who"></span><button id="overview">数据概览</button></div>
+</dialog>
+<script src="students.js"></script>
+<script src="art/brandArt.js"></script>
+<script src="art/campusArt.js"></script>
+<script src="art/figures.js"></script>
+<script src="scripts/gallery.js"></script>
+</body>
+</html>
